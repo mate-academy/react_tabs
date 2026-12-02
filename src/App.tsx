@@ -13,19 +13,15 @@ export const tabs = [
 export const App: React.FC = () => {
   const [selectedTabId, setSelectedTabId] = useState(tabs[0].id);
 
-  const selectedTab = tabs.find(
-    tab => tab.id === selectedTabId,
-  ) || tabs[0];
+  const selectedTab = tabs.find(tab => tab.id === selectedTabId) || tabs[0];
 
-  const handleTabSelected = (tab: typeof tabs[number]) => {
+  const handleTabSelected = (tab: (typeof tabs)[number]) => {
     setSelectedTabId(tab.id);
   };
 
   return (
     <div className="section">
-      <h1 className="title">
-        Selected tab is {selectedTab.title}
-      </h1>
+      <h1 className="title">Selected tab is {selectedTab.title}</h1>
 
       <div data-cy="TabsComponent">
         <Tabs
